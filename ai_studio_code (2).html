@@ -1,0 +1,2764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#101B32">
+<title>ADMA English Center | Online Assessment Platform</title>
+<style>
+  :root {
+    --navy: #101B32;
+    --navy-light: #19294A;
+    --blue: #087CF0;
+    --blue-dark: #0663C2;
+    --blue-soft: #EBF4FF;
+    --gold: #E5B93F;
+    --gold-soft: #FDF8E8;
+    --whatsapp: #16A34A;
+    --whatsapp-dark: #15803D;
+    --white: #FFFFFF;
+    --bg: #F3F6FA;
+    --surface-muted: #F8FAFC;
+    --ink: #1E293B;
+    --muted: #64748B;
+    --line: #E2E8F0;
+    --line-strong: #CBD5E1;
+    --success: #15803D;
+    --success-bg: #F0FDF4;
+    --success-border: #86EFAC;
+    --danger: #B91C1C;
+    --danger-bg: #FEF2F2;
+    --danger-border: #FCA5A5;
+    --warning: #B45309;
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --shadow-sm: 0 2px 8px rgba(16, 27, 50, 0.05);
+    --shadow-md: 0 10px 30px rgba(16, 27, 50, 0.08);
+    --transition: 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button, input, textarea {
+    font-family: inherit;
+  }
+
+  .app-shell {
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Top Institutional Bar */
+  .topbar {
+    background: var(--navy);
+    color: var(--white);
+    border-bottom: 3px solid var(--gold);
+    padding: 14px 20px;
+    position: sticky;
+    top: 0;
+    z-index: 30;
+  }
+
+  .topbar-inner {
+    max-width: 920px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+  }
+
+  .brand-mark {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(229, 185, 63, 0.45);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    color: var(--gold);
+    font-weight: 800;
+    font-size: 16px;
+    letter-spacing: 0.5px;
+  }
+
+  .brand-text {
+    min-width: 0;
+  }
+
+  .brand-name {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: var(--white);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .brand-sub {
+    font-size: 12px;
+    color: #CBD5E1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .topbar-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+
+  .level-pill {
+    background: rgba(229, 185, 63, 0.16);
+    color: var(--gold);
+    border: 1px solid rgba(229, 185, 63, 0.35);
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+  }
+
+  /* Main Container */
+  .main-stage {
+    flex: 1;
+    width: 100%;
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 24px 16px 40px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .screen {
+    display: none;
+    flex: 1;
+    flex-direction: column;
+  }
+
+  .screen.active {
+    display: flex;
+  }
+
+  .card {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    padding: 28px;
+  }
+
+  /* Screen 1: Intro */
+  .intro-header {
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 20px;
+    margin-bottom: 22px;
+  }
+
+  .intro-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--blue);
+    margin-bottom: 8px;
+  }
+
+  .intro-title {
+    margin: 0 0 8px;
+    font-size: clamp(24px, 4vw, 32px);
+    color: var(--navy);
+    line-height: 1.2;
+  }
+
+  .intro-desc {
+    margin: 0;
+    color: var(--muted);
+    font-size: 15px;
+  }
+
+  .exam-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 22px;
+  }
+
+  .stat-box {
+    background: var(--surface-muted);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 14px 16px;
+  }
+
+  .stat-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+    color: var(--muted);
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .stat-value {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--navy);
+  }
+
+  .instructions-box {
+    background: var(--blue-soft);
+    border: 1px solid #BFDBFE;
+    border-left: 4px solid var(--blue);
+    border-radius: var(--radius-md);
+    padding: 16px 18px;
+    margin-bottom: 24px;
+  }
+
+  .instructions-box h3 {
+    margin: 0 0 8px;
+    font-size: 14px;
+    color: var(--navy);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .instructions-box ul {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 14px;
+    color: #334155;
+  }
+
+  .instructions-box li + li {
+    margin-top: 5px;
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+
+  .field {
+    margin-bottom: 14px;
+  }
+
+  .field label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 6px;
+  }
+
+  .field .req {
+    color: var(--danger);
+  }
+
+  .input {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1.5px solid var(--line-strong);
+    border-radius: var(--radius-sm);
+    font-size: 16px;
+    color: var(--ink);
+    background: var(--white);
+    transition: border-color var(--transition), box-shadow var(--transition);
+  }
+
+  .input:focus {
+    outline: none;
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(8, 124, 240, 0.14);
+  }
+
+  .input.invalid {
+    border-color: var(--danger);
+  }
+
+  .field-error {
+    display: none;
+    margin-top: 6px;
+    font-size: 13px;
+    color: var(--danger);
+    font-weight: 600;
+  }
+
+  .field-error.visible {
+    display: block;
+  }
+
+  .resume-banner {
+    display: none;
+    background: var(--gold-soft);
+    border: 1px solid #F3D57C;
+    border-radius: var(--radius-md);
+    padding: 14px 16px;
+    margin-bottom: 20px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .resume-banner.visible {
+    display: flex;
+  }
+
+  .resume-banner p {
+    margin: 0;
+    font-size: 14px;
+    color: #5C4404;
+  }
+
+  .resume-actions {
+    display: flex;
+    gap: 8px;
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    padding: 13px 22px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background var(--transition), transform var(--transition), border-color var(--transition), opacity var(--transition);
+    min-height: 48px;
+    text-decoration: none;
+  }
+
+  .btn:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+
+  .btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .btn-primary {
+    background: var(--blue);
+    color: var(--white);
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    background: var(--blue-dark);
+  }
+
+  .btn-whatsapp {
+    background: var(--whatsapp);
+    color: var(--white);
+  }
+
+  .btn-whatsapp:hover:not(:disabled) {
+    background: var(--whatsapp-dark);
+  }
+
+  .btn-navy {
+    background: var(--navy);
+    color: var(--white);
+  }
+
+  .btn-navy:hover:not(:disabled) {
+    background: var(--navy-light);
+  }
+
+  .btn-secondary {
+    background: var(--white);
+    color: var(--navy);
+    border-color: var(--line-strong);
+  }
+
+  .btn-secondary:hover:not(:disabled) {
+    background: var(--surface-muted);
+    border-color: var(--navy);
+  }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--muted);
+    padding: 10px 14px;
+    min-height: 42px;
+  }
+
+  .btn-ghost:hover:not(:disabled) {
+    color: var(--navy);
+    background: var(--surface-muted);
+  }
+
+  .btn-gold {
+    background: var(--gold);
+    color: var(--navy);
+  }
+
+  .btn-gold:hover:not(:disabled) {
+    background: #D6A82E;
+  }
+
+  .btn-lg {
+    width: 100%;
+    padding: 15px 24px;
+    font-size: 16px;
+  }
+
+  /* Screen 2: Exam Interface */
+  .progress-panel {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 14px 18px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .progress-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+
+  .progress-counter {
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+    color: var(--navy);
+  }
+
+  .progress-meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  .progress-pct {
+    color: var(--blue);
+    font-weight: 800;
+  }
+
+  .progress-track {
+    width: 100%;
+    height: 8px;
+    background: var(--line);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--blue), #2F9BFF);
+    border-radius: 999px;
+    transition: width 260ms ease;
+  }
+
+  .exam-card-wrap {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .question-card {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    padding: 28px;
+    animation: cardFadeIn 220ms ease;
+  }
+
+  @keyframes cardFadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .question-card { animation: none; }
+  }
+
+  .q-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+
+  .q-section-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--blue-soft);
+    color: var(--blue-dark);
+    border-radius: 6px;
+    padding: 5px 10px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+  }
+
+  .save-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  .save-indicator.saved {
+    color: var(--success);
+  }
+
+  .q-prompt {
+    font-size: clamp(18px, 2.5vw, 22px);
+    font-weight: 700;
+    color: var(--navy);
+    margin: 0 0 20px;
+    line-height: 1.4;
+  }
+
+  /* Audio Player */
+  .audio-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    background: var(--surface-muted);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 16px;
+    margin-bottom: 22px;
+    flex-wrap: wrap;
+  }
+
+  .audio-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .btn-audio {
+    background: var(--navy);
+    color: var(--white);
+    padding: 12px 20px;
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    font-weight: 700;
+    min-height: 46px;
+  }
+
+  .btn-audio:hover:not(:disabled) {
+    background: var(--navy-light);
+  }
+
+  .btn-audio.playing {
+    background: var(--blue);
+  }
+
+  .audio-info {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .audio-info strong {
+    display: block;
+    color: var(--navy);
+    font-size: 13px;
+  }
+
+  /* Visual Box */
+  .visual-box {
+    background: var(--surface-muted);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 22px 16px;
+    margin-bottom: 22px;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 110px;
+  }
+
+  .visual-emoji {
+    font-size: clamp(36px, 8vw, 54px);
+    line-height: 1.3;
+    letter-spacing: 6px;
+    word-break: break-word;
+  }
+
+  .visual-box img {
+    max-width: 100%;
+    max-height: 240px;
+    height: auto;
+    border-radius: var(--radius-sm);
+    object-fit: contain;
+  }
+
+  /* Options */
+  .options-list {
+    display: grid;
+    gap: 12px;
+    margin-bottom: 26px;
+  }
+
+  .option-item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 15px 18px;
+    border: 1.5px solid var(--line);
+    border-radius: var(--radius-md);
+    background: var(--white);
+    cursor: pointer;
+    transition: border-color var(--transition), background var(--transition), box-shadow var(--transition);
+    min-height: 56px;
+  }
+
+  .option-item:hover {
+    border-color: #93C5FD;
+    background: #F8FBFF;
+  }
+
+  .option-item input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .option-letter {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: var(--surface-muted);
+    border: 1px solid var(--line-strong);
+    color: var(--navy);
+    font-size: 13px;
+    font-weight: 800;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    transition: all var(--transition);
+  }
+
+  .option-text {
+    font-size: 16px;
+    color: var(--ink);
+    font-weight: 500;
+    flex: 1;
+  }
+
+  .option-item.selected {
+    border-color: var(--blue);
+    background: var(--blue-soft);
+    box-shadow: 0 0 0 1px var(--blue);
+  }
+
+  .option-item.selected .option-letter {
+    background: var(--blue);
+    border-color: var(--blue);
+    color: var(--white);
+  }
+
+  .option-item.selected .option-text {
+    color: var(--navy);
+    font-weight: 700;
+  }
+
+  /* Open-ended textarea */
+  .written-wrap {
+    margin-bottom: 24px;
+  }
+
+  .written-textarea {
+    width: 100%;
+    min-height: 160px;
+    padding: 16px;
+    border: 1.5px solid var(--line-strong);
+    border-radius: var(--radius-md);
+    font-size: 16px;
+    line-height: 1.6;
+    resize: vertical;
+    color: var(--ink);
+    background: var(--white);
+  }
+
+  .written-textarea:focus {
+    outline: none;
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(8, 124, 240, 0.14);
+  }
+
+  .written-meta {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 8px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  /* Card Footer Navigation */
+  .card-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+  }
+
+  .nav-center {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* Screen 3: Student Submitted Confirmation (NO GRADE SHOWN) */
+  .submitted-hero {
+    text-align: center;
+    padding: 12px 0 24px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 24px;
+  }
+
+  .submitted-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: var(--success-bg);
+    border: 2px solid var(--success-border);
+    color: var(--success);
+    display: inline-grid;
+    place-items: center;
+    font-size: 28px;
+    font-weight: 800;
+    margin-bottom: 14px;
+  }
+
+  .submitted-hero h1 {
+    margin: 0 0 8px;
+    font-size: clamp(22px, 4vw, 28px);
+    color: var(--navy);
+  }
+
+  .submitted-hero p {
+    margin: 0 auto;
+    max-width: 560px;
+    color: var(--muted);
+    font-size: 15px;
+  }
+
+  .submitted-summary {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .send-box {
+    background: var(--surface-muted);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 20px;
+    margin-bottom: 20px;
+  }
+
+  .send-box h3 {
+    margin: 0 0 6px;
+    font-size: 16px;
+    color: var(--navy);
+  }
+
+  .send-box p {
+    margin: 0 0 16px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  .send-actions {
+    display: grid;
+    gap: 10px;
+  }
+
+  .send-secondary-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .copy-feedback {
+    display: none;
+    margin-top: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--success);
+    text-align: center;
+  }
+
+  .copy-feedback.visible {
+    display: block;
+  }
+
+  .submitted-footer-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+  }
+
+  /* Modals */
+  .modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(16, 27, 50, 0.58);
+    backdrop-filter: blur(2px);
+    z-index: 60;
+    padding: 16px;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .modal-backdrop.open {
+    display: flex;
+  }
+
+  .modal-box {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    max-width: 560px;
+    width: 100%;
+    max-height: 88dvh;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 24px 48px rgba(16, 27, 50, 0.25);
+    overflow: hidden;
+  }
+
+  .modal-header {
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .modal-header h3 {
+    margin: 0;
+    font-size: 18px;
+    color: var(--navy);
+  }
+
+  .modal-body {
+    padding: 22px 24px;
+    overflow-y: auto;
+  }
+
+  .modal-footer {
+    padding: 16px 24px;
+    border-top: 1px solid var(--line);
+    background: var(--surface-muted);
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .review-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(56px, 1fr));
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .review-tile {
+    height: 46px;
+    border-radius: var(--radius-sm);
+    border: 1.5px solid var(--line-strong);
+    background: var(--white);
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--muted);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .review-tile.answered {
+    background: var(--blue-soft);
+    border-color: var(--blue);
+    color: var(--blue-dark);
+  }
+
+  .review-tile.current {
+    outline: 2px solid var(--navy);
+    outline-offset: 2px;
+  }
+
+  .confirm-summary {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 16px 0;
+  }
+
+  .confirm-stat {
+    background: var(--surface-muted);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 14px;
+    text-align: center;
+  }
+
+  .confirm-stat strong {
+    display: block;
+    font-size: 26px;
+    color: var(--navy);
+  }
+
+  .confirm-stat span {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  /* Screen 4: Teacher Results (Protected by Secret Code) */
+  .teacher-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: var(--gold-soft);
+    border: 1px solid #F3D57C;
+    border-radius: var(--radius-md);
+    padding: 12px 16px;
+    margin-bottom: 18px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #5C4404;
+    flex-wrap: wrap;
+  }
+
+  .results-hero {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 20px;
+    align-items: center;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 22px;
+    margin-bottom: 24px;
+  }
+
+  .student-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    margin-top: 10px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  .student-meta strong {
+    color: var(--navy);
+  }
+
+  .score-badge {
+    background: var(--navy);
+    color: var(--white);
+    border-radius: var(--radius-md);
+    padding: 18px 24px;
+    text-align: center;
+    min-width: 170px;
+    border-bottom: 4px solid var(--gold);
+  }
+
+  .score-pct {
+    font-size: 36px;
+    font-weight: 800;
+    line-height: 1.1;
+    color: var(--gold);
+  }
+
+  .score-raw {
+    font-size: 14px;
+    color: #E2E8F0;
+    margin-top: 4px;
+    font-weight: 600;
+  }
+
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 26px;
+  }
+
+  .metric-card {
+    border-radius: var(--radius-md);
+    padding: 14px 16px;
+    border: 1px solid var(--line);
+    background: var(--surface-muted);
+  }
+
+  .metric-card.correct {
+    background: var(--success-bg);
+    border-color: var(--success-border);
+  }
+
+  .metric-card.incorrect {
+    background: var(--danger-bg);
+    border-color: var(--danger-border);
+  }
+
+  .metric-card strong {
+    display: block;
+    font-size: 24px;
+    color: var(--navy);
+  }
+
+  .metric-card.correct strong { color: var(--success); }
+  .metric-card.incorrect strong { color: var(--danger); }
+
+  .metric-card span {
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  .section-breakdown {
+    margin-bottom: 28px;
+  }
+
+  .section-breakdown h3,
+  .answer-review-section h3 {
+    margin: 0 0 14px;
+    font-size: 16px;
+    color: var(--navy);
+  }
+
+  .sec-row {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr auto;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .sec-name {
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--navy);
+  }
+
+  .sec-bar {
+    height: 8px;
+    background: var(--line);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .sec-bar-fill {
+    height: 100%;
+    background: var(--blue);
+    border-radius: 999px;
+  }
+
+  .sec-score {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--navy);
+    min-width: 72px;
+    text-align: right;
+  }
+
+  .review-filters {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+
+  .filter-btn {
+    border: 1px solid var(--line-strong);
+    background: var(--white);
+    color: var(--muted);
+    border-radius: 999px;
+    padding: 7px 14px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .filter-btn.active {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: var(--white);
+  }
+
+  .review-list {
+    display: grid;
+    gap: 12px;
+  }
+
+  .review-item {
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 16px;
+    background: var(--white);
+  }
+
+  .review-item.is-correct { border-left: 4px solid var(--success); }
+  .review-item.is-wrong { border-left: 4px solid var(--danger); }
+  .review-item.is-pending { border-left: 4px solid var(--gold); }
+
+  .review-item-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 6px;
+  }
+
+  .review-qnum {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  .status-tag {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+  }
+
+  .status-tag.correct { background: var(--success-bg); color: var(--success); }
+  .status-tag.wrong { background: var(--danger-bg); color: var(--danger); }
+  .status-tag.pending { background: var(--gold-soft); color: var(--warning); }
+
+  .review-prompt {
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 8px;
+    font-size: 15px;
+  }
+
+  .review-answers {
+    font-size: 14px;
+    color: #334155;
+    display: grid;
+    gap: 4px;
+  }
+
+  .results-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 26px;
+    flex-wrap: wrap;
+  }
+
+  .app-footer {
+    text-align: center;
+    padding: 18px 16px;
+    font-size: 12px;
+    color: var(--muted);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .teacher-link-btn {
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: underline;
+    padding: 4px 6px;
+  }
+
+  .teacher-link-btn:hover {
+    color: var(--navy);
+  }
+
+  @media (max-width: 640px) {
+    .main-stage { padding: 14px 12px 28px; }
+    .card, .question-card { padding: 20px 16px; border-radius: 14px; }
+    .exam-stats, .form-grid, .metrics-grid, .confirm-summary, .submitted-summary, .send-secondary-row {
+      grid-template-columns: 1fr;
+    }
+    .results-hero { grid-template-columns: 1fr; }
+    .score-badge { width: 100%; }
+    .sec-row { grid-template-columns: 1fr auto; }
+    .sec-bar { grid-column: 1 / -1; order: 3; }
+    .card-nav { flex-wrap: wrap; }
+    .card-nav .btn-prev { order: 1; flex: 1; }
+    .card-nav .btn-next { order: 2; flex: 1.4; }
+    .card-nav .nav-center { order: 3; width: 100%; justify-content: center; }
+  }
+
+  @media print {
+    body { background: #FFFFFF; }
+    .topbar {
+      position: static;
+      background: var(--navy) !important;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .results-actions, .review-filters, .app-footer, .teacher-banner { display: none !important; }
+    .card { box-shadow: none; border: none; padding: 0; }
+    .review-item { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">AD</div>
+        <div class="brand-text">
+          <div class="brand-name">ADMA English Center</div>
+          <div class="brand-sub" id="topbar-exam-title">Digital Assessment Platform</div>
+        </div>
+      </div>
+      <div class="topbar-meta">
+        <span class="level-pill" id="topbar-level">A2 · Elementary</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-stage">
+    <!-- SCREEN 1: EXAM PRESENTATION -->
+    <section id="screen-intro" class="screen active" aria-labelledby="intro-title">
+      <div class="card">
+        <div class="intro-header">
+          <div class="intro-kicker">ADMA English Center · Official Assessment</div>
+          <h1 class="intro-title" id="intro-title">A2 English Assessment</h1>
+          <p class="intro-desc" id="intro-subtitle">Elementary (A2) · Listening · Visual Vocabulary · Grammar · Communication</p>
+        </div>
+
+        <div class="exam-stats">
+          <div class="stat-box">
+            <div class="stat-label">Level</div>
+            <div class="stat-value" id="stat-level">Elementary (A2)</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Total Questions</div>
+            <div class="stat-value" id="stat-total">40 Questions</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Sections</div>
+            <div class="stat-value" id="stat-sections">4 Parts</div>
+          </div>
+        </div>
+
+        <div class="instructions-box">
+          <h3>Assessment Instructions</h3>
+          <ul>
+            <li>Answer all 40 questions carefully. Questions are presented one at a time.</li>
+            <li>In the listening section, press <strong>PLAY AUDIO</strong> and listen carefully. You may replay the audio if needed.</li>
+            <li>Your answers are saved automatically as you progress. You may return to previous questions before submitting.</li>
+            <li>After submitting, send your encrypted exam report directly to your teacher via WhatsApp.</li>
+          </ul>
+        </div>
+
+        <div id="resume-banner" class="resume-banner" role="region" aria-label="Saved progress">
+          <p><strong>Saved progress detected:</strong> You have an incomplete session for this exam (<span id="resume-info"></span>).</p>
+          <div class="resume-actions">
+            <button type="button" class="btn btn-gold" id="btn-resume">Resume Exam</button>
+            <button type="button" class="btn btn-secondary" id="btn-discard">Start New</button>
+          </div>
+        </div>
+
+        <form id="intro-form" novalidate>
+          <div class="form-grid">
+            <div class="field">
+              <label for="student-name">Student Full Name <span class="req">*</span></label>
+              <input id="student-name" class="input" type="text" placeholder="Enter your full name" autocomplete="name" required>
+              <div id="name-error" class="field-error">Please enter your full name before starting the exam.</div>
+            </div>
+            <div class="field">
+              <label for="exam-date">Date</label>
+              <input id="exam-date" class="input" type="text" placeholder="DD / MM / YYYY">
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-lg" id="btn-start">START EXAM</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- SCREEN 2: EXAM INTERFACE -->
+    <section id="screen-exam" class="screen" aria-label="Exam question">
+      <div class="progress-panel">
+        <div class="progress-top">
+          <div class="progress-counter" id="progress-counter">QUESTION 01 OF 40</div>
+          <div class="progress-meta">
+            <span id="answered-counter">0 / 40 answered</span>
+            <span class="progress-pct" id="progress-pct">0% COMPLETED</span>
+          </div>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar-aria">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+
+      <div class="exam-card-wrap">
+        <article class="question-card" id="question-card">
+          <div>
+            <div class="q-header">
+              <span class="q-section-badge" id="q-section-badge">PART 1 · LISTENING</span>
+              <span class="save-indicator" id="save-indicator">Auto-save enabled</span>
+            </div>
+
+            <h2 class="q-prompt" id="q-prompt"></h2>
+
+            <div id="q-media-slot"></div>
+            <div id="q-answer-slot"></div>
+          </div>
+
+          <div class="card-nav">
+            <button type="button" class="btn btn-secondary btn-prev" id="btn-back">
+              <span aria-hidden="true">&#8592;</span> BACK
+            </button>
+
+            <div class="nav-center">
+              <button type="button" class="btn btn-ghost" id="btn-open-review">Review Answers</button>
+            </div>
+
+            <button type="button" class="btn btn-primary btn-next" id="btn-next" disabled>
+              NEXT <span aria-hidden="true">&#8594;</span>
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: STUDENT SUBMITTED CONFIRMATION (NO SCORE / NO CORRECTION SHOWN) -->
+    <section id="screen-submitted" class="screen" aria-label="Exam Submitted">
+      <div class="card">
+        <div class="submitted-hero">
+          <div class="submitted-icon" aria-hidden="true">&#10003;</div>
+          <h1>Exam Completed Successfully!</h1>
+          <p>
+            Your answers have been recorded and locked. Your grade and corrections are restricted to the teacher.
+            Please send your encrypted report to the teacher now via WhatsApp.
+          </p>
+        </div>
+
+        <div class="submitted-summary">
+          <div class="stat-box">
+            <div class="stat-label">Student</div>
+            <div class="stat-value" id="sub-student">-</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Assessment & Level</div>
+            <div class="stat-value" id="sub-exam">-</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Date</div>
+            <div class="stat-value" id="sub-date">-</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Questions Answered</div>
+            <div class="stat-value" id="sub-answered">0 / 40</div>
+          </div>
+        </div>
+
+        <div class="send-box">
+          <h3>Enviar Relatório ao Professor</h3>
+          <p>
+            Clique no botão verde abaixo para enviar automaticamente o seu relatório encriptado para o WhatsApp do professor (<strong>940 602 764</strong>).
+          </p>
+          <div class="send-actions">
+            <button type="button" class="btn btn-whatsapp btn-lg" id="btn-send-whatsapp">
+              Enviar Respostas no WhatsApp (940 602 764)
+            </button>
+            <div class="send-secondary-row">
+              <button type="button" class="btn btn-secondary" id="btn-download-mini">
+                Descarregar Mini-Relatório (.html)
+              </button>
+              <button type="button" class="btn btn-secondary" id="btn-copy-code">
+                Copiar Código do Relatório
+              </button>
+            </div>
+          </div>
+          <div id="copy-feedback" class="copy-feedback">Código copiado com sucesso!</div>
+        </div>
+
+        <div class="submitted-footer-actions">
+          <span style="font-size:13px;color:var(--muted);">
+            Só inicie uma nova avaliação após confirmar o envio no WhatsApp.
+          </span>
+          <button type="button" class="btn btn-ghost" id="btn-new-attempt-student">Iniciar Nova Prova</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 4: TEACHER RESULTS (ONLY VISIBLE AFTER ENTERING TEACHER CODE) -->
+    <section id="screen-results" class="screen" aria-label="Teacher Assessment Results">
+      <div class="card">
+        <div class="teacher-banner">
+          <span>MODO DO PROFESSOR · Correção Desbloqueada</span>
+          <button type="button" class="btn btn-secondary" style="min-height:36px;padding:6px 12px;font-size:12px;" id="btn-exit-teacher">
+            Fechar Correção
+          </button>
+        </div>
+
+        <div class="results-hero">
+          <div>
+            <div class="intro-kicker">ADMA English Center · Official Result</div>
+            <h1 class="intro-title" id="res-exam-title">A2 English Assessment</h1>
+            <div class="student-meta">
+              <span>Student: <strong id="res-student">-</strong></span>
+              <span>Level: <strong id="res-level">-</strong></span>
+              <span>Date: <strong id="res-date">-</strong></span>
+            </div>
+          </div>
+          <div class="score-badge">
+            <div class="score-pct" id="res-pct">0%</div>
+            <div class="score-raw" id="res-raw">0 / 40</div>
+          </div>
+        </div>
+
+        <div class="metrics-grid">
+          <div class="metric-card correct">
+            <strong id="res-correct">0</strong>
+            <span>Correct Answers</span>
+          </div>
+          <div class="metric-card incorrect">
+            <strong id="res-incorrect">0</strong>
+            <span>Incorrect Answers</span>
+          </div>
+          <div class="metric-card">
+            <strong id="res-unanswered">0</strong>
+            <span id="res-unanswered-label">Unanswered</span>
+          </div>
+        </div>
+
+        <div class="section-breakdown">
+          <h3>Performance by Section</h3>
+          <div id="res-sections"></div>
+        </div>
+
+        <div class="answer-review-section">
+          <h3>Question-by-Question Review</h3>
+          <div class="review-filters" role="group" aria-label="Filter review">
+            <button type="button" class="filter-btn active" data-filter="all">All</button>
+            <button type="button" class="filter-btn" data-filter="wrong">Incorrect / Unanswered</button>
+            <button type="button" class="filter-btn" data-filter="correct">Correct</button>
+          </div>
+          <div class="review-list" id="res-review-list"></div>
+        </div>
+
+        <div class="results-actions">
+          <button type="button" class="btn btn-navy" id="btn-print">Print / Export PDF</button>
+          <button type="button" class="btn btn-secondary" id="btn-teacher-another">Abrir Outro Relatório</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <span>ADMA English Center · Digital Assessment System</span>
+    <button type="button" class="teacher-link-btn" id="btn-open-teacher">Área do Professor (Corrigir Prova)</button>
+  </footer>
+</div>
+
+<!-- MODAL: REVIEW ANSWERS -->
+<div id="modal-review" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-review-title">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3 id="modal-review-title">Review Answers</h3>
+      <button type="button" class="btn btn-ghost" id="btn-close-review" aria-label="Close">Close</button>
+    </div>
+    <div class="modal-body">
+      <p style="margin:0 0 8px;font-size:14px;color:var(--muted);">
+        Select any question number to jump directly to it. Blue tiles indicate answered questions.
+      </p>
+      <div class="review-grid" id="review-grid"></div>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-secondary" id="btn-review-return">Return to Question</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: CONFIRM SUBMISSION -->
+<div id="modal-confirm" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-confirm-title">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3 id="modal-confirm-title">Confirm Submission</h3>
+    </div>
+    <div class="modal-body">
+      <p style="margin:0;font-size:16px;font-weight:700;color:var(--navy);">
+        Are you sure you want to submit your exam?
+      </p>
+      <p style="margin:6px 0 0;font-size:14px;color:var(--muted);">
+        Once submitted, your answers will be locked and prepared for sending to your teacher.
+      </p>
+      <div class="confirm-summary">
+        <div class="confirm-stat">
+          <strong id="confirm-answered">0</strong>
+          <span>Answered</span>
+        </div>
+        <div class="confirm-stat">
+          <strong id="confirm-unanswered">0</strong>
+          <span>Unanswered</span>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-secondary" id="btn-confirm-back">Return to Exam</button>
+      <button type="button" class="btn btn-primary" id="btn-confirm-submit">CONFIRM SUBMISSION</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: TEACHER UNLOCK / DECODER -->
+<div id="modal-teacher" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-teacher-title">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3 id="modal-teacher-title">Área do Professor · Ver Nota e Correção</h3>
+      <button type="button" class="btn btn-ghost" id="btn-close-teacher">Fechar</button>
+    </div>
+    <form id="teacher-form" novalidate>
+      <div class="modal-body">
+        <p style="margin:0 0 14px;font-size:14px;color:var(--muted);">
+          Introduza o seu código secreto de professor e cole o código do relatório recebido no WhatsApp (ou abra o link recebido).
+        </p>
+
+        <div class="field">
+          <label for="teacher-pin">Código do Professor <span class="req">*</span></label>
+          <input id="teacher-pin" class="input" type="password" placeholder="Introduza o código secreto" autocomplete="off" required>
+        </div>
+
+        <div class="field" id="teacher-token-wrap">
+          <label for="teacher-token">Código do Relatório do Aluno (ADMA1_...) <span class="req">*</span></label>
+          <textarea id="teacher-token" class="input" rows="4" placeholder="Cole aqui a mensagem ou o código ADMA1_... recebido no WhatsApp" style="resize:vertical;font-size:13px;"></textarea>
+        </div>
+
+        <div id="teacher-error" class="field-error">Código do professor incorreto ou relatório inválido.</div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" id="btn-teacher-cancel">Cancelar</button>
+        <button type="submit" class="btn btn-navy">Desbloquear Correção</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+(() => {
+  "use strict";
+
+  /* ============================================================
+   * CONFIGURAÇÃO DO PROFESSOR
+   * - WHATSAPP_NUMBER: Angola (+244) + 940602764
+   * - TEACHER_SECRET_CODE: Altere para o código que só você sabe
+   * ============================================================ */
+  const WHATSAPP_NUMBER = "244940602764";
+  const TEACHER_SECRET_CODE = "ADMA2026";
+
+  /* ============================================================
+   * REGISTO MODULAR DE EXAMES
+   * ============================================================ */
+  const EXAM_REGISTRY = {
+    a2: {
+      id: "adma-a2-assessment",
+      title: "A2 English Assessment",
+      subtitle: "Elementary (A2) · Listening · Visual Vocabulary · Grammar · Communication",
+      level: "Elementary (A2)",
+      levelBadge: "A2 · Elementary",
+      sections: [
+        { key: "listening", label: "Part 1 · Listening Comprehension", shortLabel: "Listening" },
+        { key: "visuals", label: "Part 2 · Visual Vocabulary", shortLabel: "Visual Vocabulary" },
+        { key: "grammar", label: "Part 3 · Grammar in Context", shortLabel: "Grammar in Context" },
+        { key: "vocabulary", label: "Part 4 · Vocabulary & Communication", shortLabel: "Vocabulary & Communication" }
+      ],
+      questions: [
+        // PART 1: LISTENING (8)
+        { section: "listening", type: "listening", prompt: "Listen. Which word do you hear?", answer: "schedule", options: ["schedule", "school", "subject", "season"], audioType: "word" },
+        { section: "listening", type: "listening", prompt: "Listen. Which activity is mentioned?", answer: "brush my teeth", options: ["get dressed", "brush my teeth", "take a shower", "have breakfast"], audioType: "phrase" },
+        { section: "listening", type: "listening", prompt: "Listen to the short conversation. What is Maya doing?", answer: "She is watching a series.", options: ["She is doing homework.", "She is watching a series.", "She is playing a sport.", "She is meeting a friend."], audioType: "dialogue", audioScript: "Alex: Hey, Maya! What are you doing? Maya: I'm watching a new series. The story is really interesting." },
+        { section: "listening", type: "listening", prompt: "Listen. What did Ben do yesterday?", answer: "He visited the museum.", options: ["He visited the museum.", "He watched a football match.", "He went shopping.", "He studied English."], audioType: "dialogue", audioScript: "Yesterday, Ben visited the museum with his classmates. They saw old photographs and learned about history." },
+        { section: "listening", type: "listening", prompt: "Listen. Which word do you hear?", answer: "environment", options: ["environment", "equipment", "experience", "entertainment"], audioType: "word" },
+        { section: "listening", type: "listening", prompt: "Listen to the conversation. When are they meeting?", answer: "On Friday evening.", options: ["Tomorrow morning.", "On Friday evening.", "Next Monday.", "On Sunday afternoon."], audioType: "dialogue", audioScript: "A: Are you free this weekend? B: I'm meeting my cousins on Friday evening. A: Great. See you on Saturday, then." },
+        { section: "listening", type: "listening", prompt: "Listen. What should the student do?", answer: "Take a break.", options: ["Stay online all night.", "Take a break.", "Skip breakfast.", "Play more games."], audioType: "dialogue", audioScript: "You look tired, and you've been studying for hours. You should take a break, drink some water, and get some rest." },
+        { section: "listening", type: "listening", prompt: "Listen. Which verb do you hear?", answer: "volunteer", options: ["volunteer", "browse", "download", "organize"], audioType: "word" },
+
+        // PART 2: VISUAL VOCABULARY (6)
+        { section: "visuals", type: "visual", prompt: "The clothes are on the floor and the bedroom is messy. What should you do?", visual: "🛏️ 👕 🧦 🧸", answer: "Tidy up the bedroom.", options: ["Tidy up the bedroom.", "Meet the bedroom.", "Clear up the weather.", "Arrange a meeting."] },
+        { section: "visuals", type: "visual", prompt: "There is mud and spilled juice on the kitchen floor. What should you do?", visual: "🧃 💦 🧹 🧽", answer: "Clean up the floor.", options: ["Organize the floor.", "Clean up the floor.", "Meet the floor.", "Tidy up the schedule."] },
+        { section: "visuals", type: "visual", prompt: "Books, papers and cups are covering the desk. You need to remove them so the desk is free.", visual: "📚 📝 ☕ ➜ 🪑", answer: "Clear up the desk.", options: ["Clear up the desk.", "Meet the desk.", "Clean up the timetable.", "Arrange the desk meeting."] },
+        { section: "visuals", type: "visual", prompt: "You are putting books in alphabetical order on a shelf.", visual: "📚 A · B · C · D", answer: "Organize the books.", options: ["Meet the books.", "Organize the books.", "Clean up the books.", "Clear up the books."] },
+        { section: "visuals", type: "visual", prompt: "You are choosing a time and place for a class presentation with your partner.", visual: "🗓️ 🤝 📍", answer: "Arrange a meeting.", options: ["Tidy up a meeting.", "Clean up a meeting.", "Arrange a meeting.", "Meet a timetable."] },
+        { section: "visuals", type: "visual", prompt: "You see your friend at the school entrance and say hello to them.", visual: "🏫 👋 🧑‍🤝‍🧑", answer: "Meet your friend.", options: ["Organize your friend.", "Meet your friend.", "Clear up your friend.", "Arrange your friend."] },
+
+        // PART 3: GRAMMAR IN CONTEXT (16)
+        { section: "grammar", type: "mcq", prompt: "My brother usually _____ up at 6:30 a.m.", answer: "gets", options: ["get", "gets", "is getting", "got"] },
+        { section: "grammar", type: "mcq", prompt: "Look! The students _____ a video for their project.", answer: "are making", options: ["make", "made", "are making", "makes"] },
+        { section: "grammar", type: "mcq", prompt: "We _____ at home last night. We went to the cinema.", answer: "weren't", options: ["aren't", "wasn't", "weren't", "haven't been"] },
+        { section: "grammar", type: "mcq", prompt: "She _____ her phone two days ago.", answer: "lost", options: ["loses", "has lost", "lose", "lost"] },
+        { section: "grammar", type: "mcq", prompt: "_____ you watch the new episode yesterday?", answer: "Did", options: ["Do", "Are", "Did", "Have"] },
+        { section: "grammar", type: "mcq", prompt: "I _____ going to learn Spanish next year.", answer: "am", options: ["is", "are", "am", "be"] },
+        { section: "grammar", type: "mcq", prompt: "They _____ their grandparents tomorrow. The plan is confirmed.", answer: "are visiting", options: ["visit", "visited", "are visiting", "have visited"] },
+        { section: "grammar", type: "mcq", prompt: "I think people _____ use more clean energy in the future.", answer: "will", options: ["did", "are", "will", "have"] },
+        { section: "grammar", type: "mcq", prompt: "_____ you ever tried an extreme sport?", answer: "Have", options: ["Did", "Do", "Have", "Are"] },
+        { section: "grammar", type: "mcq", prompt: "He has _____ eaten sushi. It is a new experience for him.", answer: "never", options: ["yesterday", "never", "last week", "ago"] },
+        { section: "grammar", type: "mcq", prompt: "You _____ wear a seat belt in a car. It is an obligation.", answer: "have to", options: ["shouldn't", "could", "have to", "don't have to"] },
+        { section: "grammar", type: "mcq", prompt: "You look exhausted. You _____ go to bed earlier.", answer: "should", options: ["should", "can't", "have to not", "couldn't"] },
+        { section: "grammar", type: "mcq", prompt: "When I was six, I _____ ride a bike.", answer: "could", options: ["can", "could", "should", "have to"] },
+        { section: "grammar", type: "mcq", prompt: "My sister _____ speak French, but she can't speak German.", answer: "can", options: ["can", "has to", "shouldn't", "did"] },
+        { section: "grammar", type: "mcq", prompt: "We _____ wear a uniform on Saturdays. It isn't necessary.", answer: "don't have to", options: ["have to", "mustn't", "don't have to", "should"] },
+        { section: "grammar", type: "mcq", prompt: "I _____ TV every evening, but today I'm studying.", answer: "usually watch", options: ["am usually watching", "usually watch", "watched usually", "have usually watched"] },
+
+        // PART 4: VOCABULARY & COMMUNICATION (10)
+        { section: "vocabulary", type: "mcq", prompt: "Which expression means 'fazer os trabalhos de casa'?", answer: "do homework", options: ["make a story", "do homework", "take a shower", "join a club"] },
+        { section: "vocabulary", type: "mcq", prompt: "A person who follows and supports a singer or a band is a _____.", answer: "fan", options: ["cast", "fan", "plot", "episode"] },
+        { section: "vocabulary", type: "mcq", prompt: "You want to find information on the internet. You _____ information.", answer: "search for", options: ["search for", "hang out", "get dressed", "go to bed"] },
+        { section: "vocabulary", type: "mcq", prompt: "Which place can you visit to see historical objects and exhibitions?", answer: "museum", options: ["gym", "museum", "cafe", "stadium"] },
+        { section: "vocabulary", type: "mcq", prompt: "There are _____ students in the classroom, so we need more chairs.", answer: "a lot of", options: ["much", "a little", "a lot of", "any"] },
+        { section: "vocabulary", type: "mcq", prompt: "How _____ water do you drink every day?", answer: "much", options: ["many", "much", "few", "a number"] },
+        { section: "vocabulary", type: "mcq", prompt: "This film is _____ than the one we watched yesterday.", answer: "more exciting", options: ["most exciting", "excitingest", "more exciting", "the exciting"] },
+        { section: "vocabulary", type: "mcq", prompt: "That was _____ performance in the competition.", answer: "the best", options: ["better", "the best", "goodest", "more good"] },
+        { section: "vocabulary", type: "mcq", prompt: "I enjoy _____ to music while I study.", answer: "listening", options: ["listen", "to listening", "listening", "listened"] },
+        { section: "vocabulary", type: "mcq", prompt: "Choose the best connector: I was tired, _____ I went to bed early.", answer: "so", options: ["because", "but", "so", "and"] }
+      ]
+    }
+  };
+
+  /* ============================================================
+   * ENCRIPTAÇÃO PURA EM JAVASCRIPT (FUNCIONA OFFLINE / FILE://)
+   * SHA-256 + Stream Cipher + Tag de Integridade
+   * ============================================================ */
+  const ADMACrypto = (() => {
+    const PRIMES = [];
+    for (let n = 2; PRIMES.length < 64; n++) {
+      let ok = true;
+      for (let d = 2; d * d <= n; d++) {
+        if (n % d === 0) { ok = false; break; }
+      }
+      if (ok) PRIMES.push(n);
+    }
+    const H0 = PRIMES.slice(0, 8).map(p => ((Math.sqrt(p) % 1) * 0x100000000) >>> 0);
+    const K = PRIMES.map(p => ((Math.cbrt(p) % 1) * 0x100000000) >>> 0);
+
+    function sha256(bytes) {
+      const bitLen = bytes.length * 8;
+      const paddedLen = Math.ceil((bytes.length + 9) / 64) * 64;
+      const buf = new Uint8Array(paddedLen);
+      buf.set(bytes);
+      buf[bytes.length] = 0x80;
+      const dv = new DataView(buf.buffer);
+      dv.setUint32(paddedLen - 8, Math.floor(bitLen / 0x100000000), false);
+      dv.setUint32(paddedLen - 4, bitLen >>> 0, false);
+
+      const h = H0.slice();
+      const w = new Uint32Array(64);
+      const rotr = (v, n) => (v >>> n) | (v << (32 - n));
+
+      for (let off = 0; off < paddedLen; off += 64) {
+        for (let i = 0; i < 16; i++) w[i] = dv.getUint32(off + i * 4, false);
+        for (let i = 16; i < 64; i++) {
+          const s0 = rotr(w[i - 15], 7) ^ rotr(w[i - 15], 18) ^ (w[i - 15] >>> 3);
+          const s1 = rotr(w[i - 2], 17) ^ rotr(w[i - 2], 19) ^ (w[i - 2] >>> 10);
+          w[i] = (w[i - 16] + s0 + w[i - 7] + s1) | 0;
+        }
+        let [a, b, c, d, e, f, g, hh] = h;
+        for (let i = 0; i < 64; i++) {
+          const S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);
+          const ch = (e & f) ^ ((~e) & g);
+          const temp1 = (hh + S1 + ch + K[i] + w[i]) | 0;
+          const S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);
+          const maj = (a & b) ^ (a & c) ^ (b & c);
+          const temp2 = (S0 + maj) | 0;
+          hh = g; g = f; f = e; e = (d + temp1) | 0;
+          d = c; c = b; b = a; a = (temp1 + temp2) | 0;
+        }
+        h[0] = (h[0] + a) | 0; h[1] = (h[1] + b) | 0; h[2] = (h[2] + c) | 0; h[3] = (h[3] + d) | 0;
+        h[4] = (h[4] + e) | 0; h[5] = (h[5] + f) | 0; h[6] = (h[6] + g) | 0; h[7] = (h[7] + hh) | 0;
+      }
+
+      const out = new Uint8Array(32);
+      const outDv = new DataView(out.buffer);
+      for (let i = 0; i < 8; i++) outDv.setUint32(i * 4, h[i] >>> 0, false);
+      return out;
+    }
+
+    function concatBytes(...arrays) {
+      const total = arrays.reduce((s, a) => s + a.length, 0);
+      const res = new Uint8Array(total);
+      let pos = 0;
+      for (const a of arrays) { res.set(a, pos); pos += a.length; }
+      return res;
+    }
+
+    function toB64Url(bytes) {
+      let bin = "";
+      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    }
+
+    function fromB64Url(str) {
+      let b64 = str.replace(/-/g, "+").replace(/_/g, "/");
+      while (b64.length % 4) b64 += "=";
+      const bin = atob(b64);
+      const out = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+      return out;
+    }
+
+    function keystream(secretBytes, saltBytes, length) {
+      const out = new Uint8Array(length);
+      let pos = 0;
+      let counter = 0;
+      while (pos < length) {
+        const ctr = new Uint8Array([(counter >>> 24) & 255, (counter >>> 16) & 255, (counter >>> 8) & 255, counter & 255]);
+        const block = sha256(concatBytes(secretBytes, saltBytes, ctr));
+        const take = Math.min(32, length - pos);
+        out.set(block.subarray(0, take), pos);
+        pos += take;
+        counter++;
+      }
+      return out;
+    }
+
+    function encrypt(plainText, secret) {
+      const enc = new TextEncoder();
+      const plainBytes = enc.encode(plainText);
+      const secretBytes = enc.encode(secret);
+      const salt = new Uint8Array(8);
+      if (window.crypto && window.crypto.getRandomValues) {
+        window.crypto.getRandomValues(salt);
+      } else {
+        for (let i = 0; i < 8; i++) salt[i] = Math.floor(Math.random() * 256);
+      }
+      const ks = keystream(secretBytes, salt, plainBytes.length);
+      const cipher = new Uint8Array(plainBytes.length);
+      for (let i = 0; i < plainBytes.length; i++) cipher[i] = plainBytes[i] ^ ks[i];
+      const tag = sha256(concatBytes(secretBytes, salt, cipher)).subarray(0, 8);
+      const packed = concatBytes(new Uint8Array([1]), salt, tag, cipher);
+      return "ADMA1_" + toB64Url(packed);
+    }
+
+    function decrypt(token, secret) {
+      try {
+        const match = String(token).match(/ADMA1_[A-Za-z0-9\-_]+/);
+        if (!match) return null;
+        const raw = fromB64Url(match[0].slice(6));
+        if (raw.length < 17 || raw[0] !== 1) return null;
+        const salt = raw.subarray(1, 9);
+        const tag = raw.subarray(9, 17);
+        const cipher = raw.subarray(17);
+        const enc = new TextEncoder();
+        const secretBytes = enc.encode(secret);
+        const expectedTag = sha256(concatBytes(secretBytes, salt, cipher)).subarray(0, 8);
+        let diff = 0;
+        for (let i = 0; i < 8; i++) diff |= tag[i] ^ expectedTag[i];
+        if (diff !== 0) return null;
+        const ks = keystream(secretBytes, salt, cipher.length);
+        const plain = new Uint8Array(cipher.length);
+        for (let i = 0; i < cipher.length; i++) plain[i] = cipher[i] ^ ks[i];
+        return new TextDecoder().decode(plain);
+      } catch (_) {
+        return null;
+      }
+    }
+
+    return { encrypt, decrypt };
+  })();
+
+  /* ============================================================
+   * ESTADO & ARMAZENAMENTO
+   * ============================================================ */
+  const ACTIVE_EXAM_KEY = "a2";
+  const ACTIVE_EXAM = EXAM_REGISTRY[ACTIVE_EXAM_KEY];
+  const STORAGE_KEY = `adma_exam_state_${ACTIVE_EXAM.id}_v2`;
+
+  let state = {
+    status: "intro", // "intro" | "in_progress" | "submitted"
+    studentName: "",
+    examDate: "",
+    currentIndex: 0,
+    answers: {},
+    playCounts: {},
+    reportToken: ""
+  };
+
+  let currentUtterance = null;
+  let isAudioPlaying = false;
+
+  /* ============================================================
+   * ELEMENTOS DOM
+   * ============================================================ */
+  const el = {
+    topbarExamTitle: document.getElementById("topbar-exam-title"),
+    topbarLevel: document.getElementById("topbar-level"),
+    screens: {
+      intro: document.getElementById("screen-intro"),
+      exam: document.getElementById("screen-exam"),
+      submitted: document.getElementById("screen-submitted"),
+      results: document.getElementById("screen-results")
+    },
+    introTitle: document.getElementById("intro-title"),
+    introSubtitle: document.getElementById("intro-subtitle"),
+    statLevel: document.getElementById("stat-level"),
+    statTotal: document.getElementById("stat-total"),
+    statSections: document.getElementById("stat-sections"),
+    introForm: document.getElementById("intro-form"),
+    studentNameInput: document.getElementById("student-name"),
+    examDateInput: document.getElementById("exam-date"),
+    nameError: document.getElementById("name-error"),
+    resumeBanner: document.getElementById("resume-banner"),
+    resumeInfo: document.getElementById("resume-info"),
+    btnResume: document.getElementById("btn-resume"),
+    btnDiscard: document.getElementById("btn-discard"),
+
+    progressCounter: document.getElementById("progress-counter"),
+    answeredCounter: document.getElementById("answered-counter"),
+    progressPct: document.getElementById("progress-pct"),
+    progressFill: document.getElementById("progress-fill"),
+    progressBarAria: document.getElementById("progress-bar-aria"),
+    questionCard: document.getElementById("question-card"),
+    qSectionBadge: document.getElementById("q-section-badge"),
+    saveIndicator: document.getElementById("save-indicator"),
+    qPrompt: document.getElementById("q-prompt"),
+    qMediaSlot: document.getElementById("q-media-slot"),
+    qAnswerSlot: document.getElementById("q-answer-slot"),
+    btnBack: document.getElementById("btn-back"),
+    btnNext: document.getElementById("btn-next"),
+    btnOpenReview: document.getElementById("btn-open-review"),
+
+    subStudent: document.getElementById("sub-student"),
+    subExam: document.getElementById("sub-exam"),
+    subDate: document.getElementById("sub-date"),
+    subAnswered: document.getElementById("sub-answered"),
+    btnSendWhatsapp: document.getElementById("btn-send-whatsapp"),
+    btnDownloadMini: document.getElementById("btn-download-mini"),
+    btnCopyCode: document.getElementById("btn-copy-code"),
+    copyFeedback: document.getElementById("copy-feedback"),
+    btnNewAttemptStudent: document.getElementById("btn-new-attempt-student"),
+
+    modalReview: document.getElementById("modal-review"),
+    reviewGrid: document.getElementById("review-grid"),
+    btnCloseReview: document.getElementById("btn-close-review"),
+    btnReviewReturn: document.getElementById("btn-review-return"),
+
+    modalConfirm: document.getElementById("modal-confirm"),
+    confirmAnswered: document.getElementById("confirm-answered"),
+    confirmUnanswered: document.getElementById("confirm-unanswered"),
+    btnConfirmBack: document.getElementById("btn-confirm-back"),
+    btnConfirmSubmit: document.getElementById("btn-confirm-submit"),
+
+    modalTeacher: document.getElementById("modal-teacher"),
+    teacherForm: document.getElementById("teacher-form"),
+    teacherPin: document.getElementById("teacher-pin"),
+    teacherToken: document.getElementById("teacher-token"),
+    teacherError: document.getElementById("teacher-error"),
+    btnOpenTeacher: document.getElementById("btn-open-teacher"),
+    btnCloseTeacher: document.getElementById("btn-close-teacher"),
+    btnTeacherCancel: document.getElementById("btn-teacher-cancel"),
+
+    btnExitTeacher: document.getElementById("btn-exit-teacher"),
+    btnTeacherAnother: document.getElementById("btn-teacher-another"),
+    resExamTitle: document.getElementById("res-exam-title"),
+    resStudent: document.getElementById("res-student"),
+    resLevel: document.getElementById("res-level"),
+    resDate: document.getElementById("res-date"),
+    resPct: document.getElementById("res-pct"),
+    resRaw: document.getElementById("res-raw"),
+    resCorrect: document.getElementById("res-correct"),
+    resIncorrect: document.getElementById("res-incorrect"),
+    resUnanswered: document.getElementById("res-unanswered"),
+    resUnansweredLabel: document.getElementById("res-unanswered-label"),
+    resSections: document.getElementById("res-sections"),
+    resReviewList: document.getElementById("res-review-list"),
+    btnPrint: document.getElementById("btn-print")
+  };
+
+  /* ============================================================
+   * HELPERS
+   * ============================================================ */
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function formatToday() {
+    const now = new Date();
+    const dd = String(now.getDate()).padStart(2, "0");
+    const mm = String(now.getMonth() + 1).padStart(2, "0");
+    const yyyy = now.getFullYear();
+    return `${dd} / ${mm} / ${yyyy}`;
+  }
+
+  function pad2(n) {
+    return String(n).padStart(2, "0");
+  }
+
+  function isQuestionAnswered(idx) {
+    const val = state.answers[idx];
+    return typeof val === "string" && val.trim().length > 0;
+  }
+
+  function getAnsweredCount() {
+    return ACTIVE_EXAM.questions.reduce((acc, _, idx) => acc + (isQuestionAnswered(idx) ? 1 : 0), 0);
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (_) {}
+  }
+
+  function loadSavedState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === "object" && parsed.studentName) return parsed;
+    } catch (_) {}
+    return null;
+  }
+
+  function clearSavedState() {
+    try {
+      localStorage.removeItem(STORAGE_KEY);
+    } catch (_) {}
+  }
+
+  function switchScreen(name) {
+    Object.entries(el.screens).forEach(([key, node]) => {
+      node.classList.toggle("active", key === name);
+    });
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function stopAudio() {
+    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    isAudioPlaying = false;
+    currentUtterance = null;
+  }
+
+  /* ============================================================
+   * AUDIO CONTROLLER
+   * ============================================================ */
+  function playQuestionAudio(question, idx, btnElement, statusElement) {
+    if (!("speechSynthesis" in window)) {
+      alert("Audio playback is not supported in this browser. Please try Chrome, Safari, or Edge.");
+      return;
+    }
+    if (isAudioPlaying) {
+      stopAudio();
+      updateAudioUI(btnElement, statusElement, idx, false);
+      return;
+    }
+    const textToSpeak = question.audioScript || question.answer;
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(textToSpeak);
+    utterance.lang = "en-US";
+    utterance.rate = 0.82;
+    utterance.pitch = 1;
+
+    const voices = window.speechSynthesis.getVoices();
+    const enUsVoice = voices.find(v => v.lang === "en-US") || voices.find(v => v.lang && v.lang.startsWith("en"));
+    if (enUsVoice) utterance.voice = enUsVoice;
+
+    currentUtterance = utterance;
+    isAudioPlaying = true;
+    state.playCounts[idx] = (state.playCounts[idx] || 0) + 1;
+    saveState();
+    updateAudioUI(btnElement, statusElement, idx, true);
+
+    utterance.onend = () => {
+      isAudioPlaying = false;
+      currentUtterance = null;
+      updateAudioUI(btnElement, statusElement, idx, false);
+    };
+    utterance.onerror = () => {
+      isAudioPlaying = false;
+      currentUtterance = null;
+      updateAudioUI(btnElement, statusElement, idx, false);
+    };
+    window.speechSynthesis.speak(utterance);
+  }
+
+  function updateAudioUI(btnElement, statusElement, idx, playing) {
+    if (!btnElement || !statusElement) return;
+    const plays = state.playCounts[idx] || 0;
+    if (playing) {
+      btnElement.classList.add("playing");
+      btnElement.innerHTML = "&#9632; STOP AUDIO";
+      statusElement.innerHTML = `<strong>Playing audio (US English)...</strong> Listen carefully before selecting your answer.`;
+    } else {
+      btnElement.classList.remove("playing");
+      btnElement.innerHTML = plays > 0 ? "&#9654; REPLAY AUDIO" : "&#9654; PLAY AUDIO";
+      statusElement.innerHTML = `<strong>English (US) Audio</strong> ${plays > 0 ? `Played ${plays} time${plays > 1 ? "s" : ""}. You may replay.` : "Press Play to listen."}`;
+    }
+  }
+
+  /* ============================================================
+   * RENDERIZAÇÃO DE QUESTÃO
+   * ============================================================ */
+  function renderQuestion() {
+    stopAudio();
+    const total = ACTIVE_EXAM.questions.length;
+    const idx = state.currentIndex;
+    const q = ACTIVE_EXAM.questions[idx];
+    const sectionMeta = ACTIVE_EXAM.sections.find(s => s.key === q.section);
+
+    const answeredCount = getAnsweredCount();
+    const pct = Math.round(((idx + 1) / total) * 100);
+    el.progressCounter.textContent = `QUESTION ${pad2(idx + 1)} OF ${pad2(total)}`;
+    el.answeredCounter.textContent = `${answeredCount} / ${total} answered`;
+    el.progressPct.textContent = `${pct}% COMPLETED`;
+    el.progressFill.style.width = `${pct}%`;
+    el.progressBarAria.setAttribute("aria-valuenow", String(pct));
+
+    el.questionCard.style.animation = "none";
+    void el.questionCard.offsetWidth;
+    el.questionCard.style.animation = "";
+
+    el.qSectionBadge.textContent = sectionMeta ? sectionMeta.label : q.section;
+    el.qPrompt.textContent = q.prompt;
+
+    if (isQuestionAnswered(idx)) {
+      el.saveIndicator.textContent = "Answer saved";
+      el.saveIndicator.classList.add("saved");
+    } else {
+      el.saveIndicator.textContent = "Select an answer";
+      el.saveIndicator.classList.remove("saved");
+    }
+
+    el.qMediaSlot.innerHTML = "";
+    if (q.type === "listening") {
+      const audioBox = document.createElement("div");
+      audioBox.className = "audio-box";
+      const controls = document.createElement("div");
+      controls.className = "audio-controls";
+      const playBtn = document.createElement("button");
+      playBtn.type = "button";
+      playBtn.className = "btn btn-audio";
+      const info = document.createElement("div");
+      info.className = "audio-info";
+      updateAudioUI(playBtn, info, idx, false);
+      playBtn.addEventListener("click", () => playQuestionAudio(q, idx, playBtn, info));
+      controls.appendChild(playBtn);
+      controls.appendChild(info);
+      audioBox.appendChild(controls);
+      el.qMediaSlot.appendChild(audioBox);
+    } else if (q.type === "visual") {
+      const visualBox = document.createElement("div");
+      visualBox.className = "visual-box";
+      if (q.imageSrc) {
+        const img = document.createElement("img");
+        img.src = q.imageSrc;
+        img.alt = "Question visual";
+        visualBox.appendChild(img);
+      } else {
+        const span = document.createElement("div");
+        span.className = "visual-emoji";
+        span.textContent = q.visual || "";
+        visualBox.appendChild(span);
+      }
+      el.qMediaSlot.appendChild(visualBox);
+    }
+
+    el.qAnswerSlot.innerHTML = "";
+    const savedAnswer = state.answers[idx] || "";
+
+    if (q.type === "written") {
+      const wrap = document.createElement("div");
+      wrap.className = "written-wrap";
+      const textarea = document.createElement("textarea");
+      textarea.className = "written-textarea";
+      textarea.placeholder = "Write your answer here...";
+      textarea.value = savedAnswer;
+      const meta = document.createElement("div");
+      meta.className = "written-meta";
+      const wordCount = t => (t.trim() ? t.trim().split(/\s+/).length : 0);
+      meta.innerHTML = `<span>Teacher-evaluated response</span><span id="wc-label">${wordCount(savedAnswer)} words</span>`;
+      const autoResize = () => {
+        textarea.style.height = "auto";
+        textarea.style.height = Math.max(160, textarea.scrollHeight) + "px";
+      };
+      textarea.addEventListener("input", () => {
+        state.answers[idx] = textarea.value;
+        saveState();
+        autoResize();
+        document.getElementById("wc-label").textContent = `${wordCount(textarea.value)} words`;
+        updateNavButtons();
+      });
+      wrap.appendChild(textarea);
+      wrap.appendChild(meta);
+      el.qAnswerSlot.appendChild(wrap);
+      requestAnimationFrame(autoResize);
+    } else {
+      const list = document.createElement("div");
+      list.className = "options-list";
+      list.setAttribute("role", "radiogroup");
+      list.setAttribute("aria-label", "Answer options");
+
+      q.options.forEach((opt, optIndex) => {
+        const letter = String.fromCharCode(65 + optIndex);
+        const isSelected = savedAnswer === opt;
+        const label = document.createElement("label");
+        label.className = `option-item${isSelected ? " selected" : ""}`;
+        const input = document.createElement("input");
+        input.type = "radio";
+        input.name = `question_${idx}`;
+        input.value = String(optIndex);
+        input.checked = isSelected;
+        const letterBadge = document.createElement("span");
+        letterBadge.className = "option-letter";
+        letterBadge.textContent = letter;
+        const textSpan = document.createElement("span");
+        textSpan.className = "option-text";
+        textSpan.textContent = opt;
+
+        input.addEventListener("change", () => {
+          state.answers[idx] = opt;
+          saveState();
+          list.querySelectorAll(".option-item").forEach(item => item.classList.remove("selected"));
+          label.classList.add("selected");
+          el.saveIndicator.textContent = "Answer saved";
+          el.saveIndicator.classList.add("saved");
+          el.answeredCounter.textContent = `${getAnsweredCount()} / ${total} answered`;
+          updateNavButtons();
+        });
+
+        label.appendChild(input);
+        label.appendChild(letterBadge);
+        label.appendChild(textSpan);
+        list.appendChild(label);
+      });
+      el.qAnswerSlot.appendChild(list);
+    }
+
+    updateNavButtons();
+  }
+
+  function updateNavButtons() {
+    const idx = state.currentIndex;
+    const total = ACTIVE_EXAM.questions.length;
+    const q = ACTIVE_EXAM.questions[idx];
+    const answered = isQuestionAnswered(idx);
+    el.btnBack.disabled = idx === 0;
+    el.btnNext.innerHTML = idx === total - 1
+      ? `SUBMIT EXAM <span aria-hidden="true">&#10003;</span>`
+      : `NEXT <span aria-hidden="true">&#8594;</span>`;
+    el.btnNext.disabled = !(answered || q.optional === true);
+  }
+
+  /* ============================================================
+   * ENCRIPTAÇÃO DO RELATÓRIO, WHATSAPP & MINI-HTML
+   * ============================================================ */
+  function buildEncryptedReportToken() {
+    const compactAnswers = ACTIVE_EXAM.questions.map((q, idx) => {
+      const ans = state.answers[idx] || "";
+      if (q.type === "written") return ans;
+      if (!ans) return -1;
+      const optIdx = q.options.indexOf(ans);
+      return optIdx >= 0 ? optIdx : ans;
+    });
+    const payload = {
+      v: 1,
+      e: ACTIVE_EXAM_KEY,
+      n: state.studentName,
+      d: state.examDate || formatToday(),
+      a: compactAnswers
+    };
+    return ADMACrypto.encrypt(JSON.stringify(payload), TEACHER_SECRET_CODE);
+  }
+
+  function submitExam() {
+    stopAudio();
+    closeConfirmModal();
+    state.status = "submitted";
+    state.reportToken = buildEncryptedReportToken();
+    saveState();
+    renderSubmittedScreen();
+    switchScreen("submitted");
+  }
+
+  function renderSubmittedScreen() {
+    const total = ACTIVE_EXAM.questions.length;
+    const answered = getAnsweredCount();
+    el.subStudent.textContent = state.studentName;
+    el.subExam.textContent = ACTIVE_EXAM.title;
+    el.subDate.textContent = state.examDate || formatToday();
+    el.subAnswered.textContent = `${answered} / ${total}`;
+    el.copyFeedback.classList.remove("visible");
+  }
+
+  function openWhatsAppWithReport() {
+    const token = state.reportToken || buildEncryptedReportToken();
+    const total = ACTIVE_EXAM.questions.length;
+    const answered = getAnsweredCount();
+    const isHosted = location.protocol === "http:" || location.protocol === "https:";
+    const baseUrl = location.href.split("?")[0].split("#")[0];
+
+    let msg = `*ADMA English Center - Prova Concluída*\n`
+      + `Aluno: ${state.studentName}\n`
+      + `Avaliação: ${ACTIVE_EXAM.title}\n`
+      + `Data: ${state.examDate || formatToday()}\n`
+      + `Respondidas: ${answered} / ${total}\n\n`;
+
+    if (isHosted) {
+      msg += `Link de Correção (Professor):\n${baseUrl}?r=${encodeURIComponent(token)}`;
+    } else {
+      msg += `Código do Relatório (abrir na Área do Professor):\n${token}`;
+    }
+
+    const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+    window.open(waUrl, "_blank", "noopener,noreferrer");
+  }
+
+  function downloadMiniHtmlReport() {
+    const token = state.reportToken || buildEncryptedReportToken();
+    const reportObj = computeEvaluation(ACTIVE_EXAM, state.studentName, state.examDate || formatToday(), state.answers);
+    const encryptedFull = ADMACrypto.encrypt(JSON.stringify(reportObj), TEACHER_SECRET_CODE);
+    const safeFileName = `Relatorio_${state.studentName.replace(/[^a-zA-Z0-9_-]+/g, "_")}_${ACTIVE_EXAM_KEY.toUpperCase()}.html`;
+
+    // Mini HTML totalmente autónomo protegido pelo código do professor
+    const miniHtml = `<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ADMA English Center | Relatório Protegido</title>
+<style>
+  body{margin:0;background:#F3F6FA;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:#1E293B;line-height:1.5}
+  header{background:#101B32;color:#fff;padding:16px 20px;border-bottom:3px solid #E5B93F}
+  .wrap{max-width:860px;margin:24px auto;padding:0 14px 40px}
+  .card{background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:24px;box-shadow:0 8px 24px rgba(16,27,50,.08)}
+  h1,h2,h3{margin-top:0;color:#101B32}
+  input{width:100%;box-sizing:border-box;padding:12px;border:1.5px solid #CBD5E1;border-radius:8px;font-size:16px;margin:8px 0 12px}
+  button{background:#087CF0;color:#fff;border:0;border-radius:8px;padding:12px 20px;font-size:15px;font-weight:700;cursor:pointer}
+  .err{color:#B91C1C;font-weight:700;font-size:13px;display:none;margin-bottom:10px}
+  .hero{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border-bottom:1px solid #E2E8F0;padding-bottom:16px;margin-bottom:20px}
+  .score{background:#101B32;color:#E5B93F;padding:16px 22px;border-radius:12px;text-align:center;border-bottom:4px solid #E5B93F}
+  .score b{display:block;font-size:30px}
+  .score span{color:#E2E8F0;font-size:13px}
+  .item{border:1px solid #E2E8F0;border-left:4px solid #CBD5E1;border-radius:10px;padding:14px;margin-bottom:10px}
+  .ok{border-left-color:#15803D}.bad{border-left-color:#B91C1C}.pend{border-left-color:#E5B93F}
+  .tag{font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;float:right}
+  .tag.ok{background:#F0FDF4;color:#15803D}.tag.bad{background:#FEF2F2;color:#B91C1C}.tag.pend{background:#FDF8E8;color:#B45309}
+  .sec{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #E2E8F0;font-size:14px}
+  @media print{.noprint{display:none!important}}
+</style>
+</head>
+<body>
+<header><strong>ADMA ENGLISH CENTER</strong> · Relatório Oficial Protegido</header>
+<div class="wrap">
+  <div id="lock" class="card">
+    <h2>Área Exclusiva do Professor</h2>
+    <p>Aluno: <strong>${escapeHtml(state.studentName)}</strong> · ${escapeHtml(ACTIVE_EXAM.title)}</p>
+    <p style="color:#64748B;font-size:14px">Introduza o código do professor para desbloquear a nota e a correção detalhada.</p>
+    <input id="pin" type="password" placeholder="Código do professor">
+    <div id="err" class="err">Código incorreto. Tente novamente.</div>
+    <button onclick="unlock()">Desbloquear Correção</button>
+  </div>
+  <div id="view" class="card" style="display:none"></div>
+</div>
+<script>
+const ENC=${JSON.stringify(encryptedFull)};
+const CRYPTO=(()=>{${ADMACrypto.toString().replace(/^function\s*\(\)\s*\{|\}$/g, "")}})();
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function unlock(){
+  const pin=document.getElementById("pin").value.trim();
+  const txt=CRYPTO.decrypt(ENC,pin);
+  if(!txt){document.getElementById("err").style.display="block";return;}
+  const d=JSON.parse(txt);
+  document.getElementById("lock").style.display="none";
+  const v=document.getElementById("view");
+  v.style.display="block";
+  v.innerHTML=\`
+    <div class="hero">
+      <div>
+        <h2>\${esc(d.title)}</h2>
+        <div>Aluno: <b>\${esc(d.studentName)}</b> · Nível: <b>\${esc(d.level)}</b> · Data: <b>\${esc(d.examDate)}</b></div>
+      </div>
+      <div class="score"><b>\${d.pct}%</b><span>\${d.correctCount} / \${d.objectiveTotal}</span></div>
+    </div>
+    <h3>Desempenho por Secção</h3>
+    \${d.sections.map(s=>\`<div class="sec"><span>\${esc(s.label)}</span><b>\${s.pending===s.total?"Revisão Manual":s.correct+" / "+s.total}</b></div>\`).join("")}
+    <h3 style="margin-top:22px">Respostas e Correção</h3>
+    \${d.items.map(it=>{
+      const cls=it.status==="correct"?"ok":it.status==="pending"?"pend":"bad";
+      const lbl=it.status==="correct"?"Correta":it.status==="pending"?"Pendente":(it.userAns?"Incorreta":"Sem resposta");
+      return \`<div class="item \${cls}"><span class="tag \${cls}">\${lbl}</span><b>Questão \${it.num}</b><p style="margin:6px 0">\${esc(it.prompt)}</p><div><b>Resposta do aluno:</b> \${it.userAns?esc(it.userAns):"<em>Não respondida</em>"}</div>\${it.type!=="written"?\`<div><b>Resposta correta:</b> \${esc(it.correctAnswer)}</div>\`:""}</div>\`;
+    }).join("")}
+    <div class="noprint" style="margin-top:16px"><button onclick="window.print()">Imprimir / Exportar PDF</button></div>
+  \`;
+}
+document.getElementById("pin").addEventListener("keydown",e=>{if(e.key==="Enter")unlock();});
+<\/script>
+</body>
+</html>`;
+
+    const blob = new Blob([miniHtml], { type: "text/html;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = safeFileName;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+    void token;
+  }
+
+  /* ============================================================
+   * CÁLCULO & RENDERIZAÇÃO DO MODO DO PROFESSOR
+   * ============================================================ */
+  function computeEvaluation(exam, studentName, examDate, answersMap) {
+    let objectiveTotal = 0;
+    let correctCount = 0;
+    let incorrectCount = 0;
+    let unansweredCount = 0;
+    let pendingWrittenCount = 0;
+
+    const sectionStats = {};
+    exam.sections.forEach(s => {
+      sectionStats[s.key] = { label: s.shortLabel, total: 0, correct: 0, pending: 0 };
+    });
+
+    const items = [];
+    exam.questions.forEach((q, idx) => {
+      const userAns = answersMap[idx] || "";
+      const hasAns = typeof userAns === "string" && userAns.trim().length > 0;
+      const sec = sectionStats[q.section];
+      if (sec) sec.total++;
+
+      if (q.type === "written") {
+        pendingWrittenCount++;
+        if (sec) sec.pending++;
+        items.push({ num: idx + 1, type: q.type, prompt: q.prompt, userAns, correctAnswer: "", status: "pending" });
+      } else {
+        objectiveTotal++;
+        if (!hasAns) {
+          unansweredCount++;
+          items.push({ num: idx + 1, type: q.type, prompt: q.prompt, userAns: "", correctAnswer: q.answer, status: "wrong" });
+        } else if (userAns === q.answer) {
+          correctCount++;
+          if (sec) sec.correct++;
+          items.push({ num: idx + 1, type: q.type, prompt: q.prompt, userAns, correctAnswer: q.answer, status: "correct" });
+        } else {
+          incorrectCount++;
+          items.push({ num: idx + 1, type: q.type, prompt: q.prompt, userAns, correctAnswer: q.answer, status: "wrong" });
+        }
+      }
+    });
+
+    const pct = objectiveTotal > 0 ? Math.round((correctCount / objectiveTotal) * 100) : 0;
+    return {
+      title: exam.title,
+      level: exam.level,
+      studentName,
+      examDate,
+      objectiveTotal,
+      correctCount,
+      incorrectCount,
+      unansweredCount,
+      pendingWrittenCount,
+      pct,
+      sections: Object.values(sectionStats).filter(s => s.total > 0),
+      items
+    };
+  }
+
+  function renderTeacherResults(report, filter = "all") {
+    el.resExamTitle.textContent = report.title;
+    el.resStudent.textContent = report.studentName;
+    el.resLevel.textContent = report.level;
+    el.resDate.textContent = report.examDate;
+    el.resPct.textContent = `${report.pct}%`;
+    el.resRaw.textContent = `${report.correctCount} / ${report.objectiveTotal}`;
+    el.resCorrect.textContent = String(report.correctCount);
+    el.resIncorrect.textContent = String(report.incorrectCount);
+
+    if (report.pendingWrittenCount > 0 && report.unansweredCount === 0) {
+      el.resUnanswered.textContent = String(report.pendingWrittenCount);
+      el.resUnansweredLabel.textContent = "Pending Teacher Review";
+    } else {
+      el.resUnanswered.textContent = String(report.unansweredCount);
+      el.resUnansweredLabel.textContent = "Unanswered";
+    }
+
+    el.resSections.innerHTML = "";
+    report.sections.forEach(st => {
+      const row = document.createElement("div");
+      row.className = "sec-row";
+      const secPct = st.pending === st.total ? 0 : Math.round((st.correct / st.total) * 100);
+      row.innerHTML = `
+        <div class="sec-name">${escapeHtml(st.label)}</div>
+        <div class="sec-bar"><div class="sec-bar-fill" style="width:${secPct}%"></div></div>
+        <div class="sec-score">${st.pending === st.total ? "Teacher Review" : `${st.correct} / ${st.total}`}</div>
+      `;
+      el.resSections.appendChild(row);
+    });
+
+    renderReviewList(report.items, filter);
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.filter === filter);
+      btn.onclick = () => {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderReviewList(report.items, btn.dataset.filter);
+      };
+    });
+  }
+
+  function renderReviewList(items, filter) {
+    el.resReviewList.innerHTML = "";
+    const filtered = items.filter(it => filter === "all" || it.status === filter);
+    if (filtered.length === 0) {
+      el.resReviewList.innerHTML = `<p style="color:var(--muted);font-size:14px;">No questions match this filter.</p>`;
+      return;
+    }
+    filtered.forEach(it => {
+      const card = document.createElement("div");
+      card.className = `review-item is-${it.status === "correct" ? "correct" : it.status === "pending" ? "pending" : "wrong"}`;
+      const statusLabel = it.status === "correct" ? "Correct" : it.status === "pending" ? "Pending Teacher Review" : (it.userAns ? "Incorrect" : "Not Answered");
+      const statusClass = it.status === "correct" ? "correct" : it.status === "pending" ? "pending" : "wrong";
+
+      card.innerHTML = `
+        <div class="review-item-top">
+          <span class="review-qnum">Question ${pad2(it.num)}</span>
+          <span class="status-tag ${statusClass}">${statusLabel}</span>
+        </div>
+        <div class="review-prompt">${escapeHtml(it.prompt)}</div>
+        <div class="review-answers">
+          <div><strong>Student answer:</strong> ${it.userAns ? escapeHtml(it.userAns) : "<em>Not answered</em>"}</div>
+          ${it.type !== "written" ? `<div><strong>Correct answer:</strong> ${escapeHtml(it.correctAnswer)}</div>` : ""}
+        </div>
+      `;
+      el.resReviewList.appendChild(card);
+    });
+  }
+
+  function decodeTokenAndShowResults(tokenText, pin) {
+    const jsonText = ADMACrypto.decrypt(tokenText, pin);
+    if (!jsonText) return false;
+    try {
+      const payload = JSON.parse(jsonText);
+      const exam = EXAM_REGISTRY[payload.e];
+      if (!exam || !Array.isArray(payload.a)) return false;
+
+      const answersMap = {};
+      exam.questions.forEach((q, idx) => {
+        const val = payload.a[idx];
+        if (typeof val === "number") {
+          answersMap[idx] = val >= 0 && q.options && q.options[val] ? q.options[val] : "";
+        } else if (typeof val === "string") {
+          answersMap[idx] = val;
+        } else {
+          answersMap[idx] = "";
+        }
+      });
+
+      const report = computeEvaluation(exam, payload.n || "Student", payload.d || "-", answersMap);
+      renderTeacherResults(report, "all");
+      switchScreen("results");
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  /* ============================================================
+   * MODAIS
+   * ============================================================ */
+  function openReviewModal() {
+    el.reviewGrid.innerHTML = "";
+    ACTIVE_EXAM.questions.forEach((_, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "review-tile";
+      if (isQuestionAnswered(idx)) btn.classList.add("answered");
+      if (idx === state.currentIndex) btn.classList.add("current");
+      btn.textContent = pad2(idx + 1);
+      btn.addEventListener("click", () => {
+        state.currentIndex = idx;
+        saveState();
+        closeReviewModal();
+        renderQuestion();
+      });
+      el.reviewGrid.appendChild(btn);
+    });
+    el.modalReview.classList.add("open");
+  }
+
+  function closeReviewModal() {
+    el.modalReview.classList.remove("open");
+  }
+
+  function openConfirmModal() {
+    const total = ACTIVE_EXAM.questions.length;
+    const answered = getAnsweredCount();
+    el.confirmAnswered.textContent = String(answered);
+    el.confirmUnanswered.textContent = String(total - answered);
+    el.modalConfirm.classList.add("open");
+  }
+
+  function closeConfirmModal() {
+    el.modalConfirm.classList.remove("open");
+  }
+
+  function openTeacherModal(prefilledToken = "") {
+    el.teacherError.classList.remove("visible");
+    el.teacherPin.value = "";
+    el.teacherToken.value = prefilledToken || "";
+    el.modalTeacher.classList.add("open");
+    setTimeout(() => el.teacherPin.focus(), 60);
+  }
+
+  function closeTeacherModal() {
+    el.modalTeacher.classList.remove("open");
+  }
+
+  /* ============================================================
+   * INICIALIZAÇÃO
+   * ============================================================ */
+  function init() {
+    el.topbarExamTitle.textContent = ACTIVE_EXAM.title;
+    el.topbarLevel.textContent = ACTIVE_EXAM.levelBadge;
+    el.introTitle.textContent = ACTIVE_EXAM.title;
+    el.introSubtitle.textContent = ACTIVE_EXAM.subtitle;
+    el.statLevel.textContent = ACTIVE_EXAM.level;
+    el.statTotal.textContent = `${ACTIVE_EXAM.questions.length} Questions`;
+    el.statSections.textContent = `${ACTIVE_EXAM.sections.length} Parts`;
+    el.examDateInput.value = formatToday();
+
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.getVoices();
+    }
+
+    // Verifica se o link foi aberto pelo WhatsApp com ?r=ADMA1_...
+    const urlParams = new URLSearchParams(window.location.search);
+    const urlReport = urlParams.get("r");
+    if (urlReport) {
+      openTeacherModal(urlReport);
+    } else {
+      const saved = loadSavedState();
+      if (saved && saved.status === "submitted") {
+        state = saved;
+        renderSubmittedScreen();
+        switchScreen("submitted");
+      } else if (saved && saved.status === "in_progress") {
+        const count = Object.values(saved.answers || {}).filter(v => typeof v === "string" && v.trim().length > 0).length;
+        el.resumeInfo.textContent = `${saved.studentName} · ${count} of ${ACTIVE_EXAM.questions.length} answered`;
+        el.resumeBanner.classList.add("visible");
+
+        el.btnResume.addEventListener("click", () => {
+          state = saved;
+          el.resumeBanner.classList.remove("visible");
+          switchScreen("exam");
+          renderQuestion();
+        });
+
+        el.btnDiscard.addEventListener("click", () => {
+          clearSavedState();
+          el.resumeBanner.classList.remove("visible");
+        });
+      }
+    }
+
+    el.studentNameInput.addEventListener("input", () => {
+      if (el.studentNameInput.value.trim()) {
+        el.studentNameInput.classList.remove("invalid");
+        el.nameError.classList.remove("visible");
+      }
+    });
+
+    el.introForm.addEventListener("submit", e => {
+      e.preventDefault();
+      const name = el.studentNameInput.value.trim();
+      if (!name) {
+        el.studentNameInput.classList.add("invalid");
+        el.nameError.classList.add("visible");
+        el.studentNameInput.focus();
+        return;
+      }
+      state = {
+        status: "in_progress",
+        studentName: name,
+        examDate: el.examDateInput.value.trim() || formatToday(),
+        currentIndex: 0,
+        answers: {},
+        playCounts: {},
+        reportToken: ""
+      };
+      saveState();
+      switchScreen("exam");
+      renderQuestion();
+    });
+
+    el.btnBack.addEventListener("click", () => {
+      if (state.currentIndex > 0) {
+        state.currentIndex--;
+        saveState();
+        renderQuestion();
+      }
+    });
+
+    el.btnNext.addEventListener("click", () => {
+      if (state.currentIndex < ACTIVE_EXAM.questions.length - 1) {
+        state.currentIndex++;
+        saveState();
+        renderQuestion();
+      } else {
+        openConfirmModal();
+      }
+    });
+
+    el.btnOpenReview.addEventListener("click", openReviewModal);
+    el.btnCloseReview.addEventListener("click", closeReviewModal);
+    el.btnReviewReturn.addEventListener("click", closeReviewModal);
+    el.modalReview.addEventListener("click", e => { if (e.target === el.modalReview) closeReviewModal(); });
+
+    el.btnConfirmBack.addEventListener("click", closeConfirmModal);
+    el.btnConfirmSubmit.addEventListener("click", submitExam);
+    el.modalConfirm.addEventListener("click", e => { if (e.target === el.modalConfirm) closeConfirmModal(); });
+
+    el.btnSendWhatsapp.addEventListener("click", openWhatsAppWithReport);
+    el.btnDownloadMini.addEventListener("click", downloadMiniHtmlReport);
+
+    el.btnCopyCode.addEventListener("click", async () => {
+      const token = state.reportToken || buildEncryptedReportToken();
+      try {
+        await navigator.clipboard.writeText(token);
+        el.copyFeedback.classList.add("visible");
+      } catch (_) {
+        prompt("Copie o código abaixo:", token);
+      }
+    });
+
+    el.btnNewAttemptStudent.addEventListener("click", () => {
+      if (!confirm("Tem a certeza que já enviou a prova no WhatsApp e deseja limpar para iniciar uma nova?")) return;
+      clearSavedState();
+      state = {
+        status: "intro",
+        studentName: "",
+        examDate: formatToday(),
+        currentIndex: 0,
+        answers: {},
+        playCounts: {},
+        reportToken: ""
+      };
+      el.studentNameInput.value = "";
+      el.examDateInput.value = formatToday();
+      switchScreen("intro");
+    });
+
+    // Teacher Modal Events
+    el.btnOpenTeacher.addEventListener("click", () => openTeacherModal(""));
+    el.btnTeacherAnother.addEventListener("click", () => openTeacherModal(""));
+    el.btnCloseTeacher.addEventListener("click", closeTeacherModal);
+    el.btnTeacherCancel.addEventListener("click", closeTeacherModal);
+    el.modalTeacher.addEventListener("click", e => { if (e.target === el.modalTeacher) closeTeacherModal(); });
+
+    el.teacherForm.addEventListener("submit", e => {
+      e.preventDefault();
+      const pin = el.teacherPin.value.trim();
+      const token = el.teacherToken.value.trim();
+      if (!pin || !token || !decodeTokenAndShowResults(token, pin)) {
+        el.teacherError.classList.add("visible");
+        return;
+      }
+      el.teacherError.classList.remove("visible");
+      closeTeacherModal();
+    });
+
+    el.btnExitTeacher.addEventListener("click", () => {
+      if (state.status === "submitted") {
+        switchScreen("submitted");
+      } else {
+        switchScreen("intro");
+      }
+    });
+
+    el.btnPrint.addEventListener("click", () => window.print());
+
+    window.addEventListener("beforeunload", e => {
+      if (state.status === "in_progress") {
+        e.preventDefault();
+        e.returnValue = "";
+      }
+    });
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>
